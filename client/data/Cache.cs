@@ -105,4 +105,5 @@ public static partial class Cache
     public static int MachineCheckExceptionCount { get; private set; }
     public static int PciWheaErrorCount { get; private set; }
     public static int WheaErrorRecordCount { get; private set; }
+    public static ProgramDoneState? ProgramDoneState { get; set; }
 }

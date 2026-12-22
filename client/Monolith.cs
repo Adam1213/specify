@@ -208,6 +208,7 @@ public class Monolith
 
     public static void ProgramDone(ProgramDoneState state)
     {
+        Cache.ProgramDoneState = state;
         switch (state)
         {
             case ProgramDoneState.Normal:
