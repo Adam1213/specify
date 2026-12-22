@@ -229,10 +229,11 @@ public class Monolith
             case ProgramDoneState.NoUpload:
                 if (!Settings.Headless)
                 {
+                    Process.Start("explorer.exe", "/select, \"" + AppDomain.CurrentDomain.BaseDirectory + "specify_specs.json\"");
                     App.Current.Dispatcher.BeginInvoke(new Action(() =>
                     {
                         var main = App.Current.MainWindow as Landing;
-                        main.ProgramFinalizeNoUpload();
+                        main.ProgramFinalize();
                     }));
                 }
                 else
@@ -247,7 +248,7 @@ public class Monolith
                 App.Current.Dispatcher.BeginInvoke(new Action(() =>
                 {
                     var main = App.Current.MainWindow as Landing;
-                    main.UploadFailed();
+                    main.ProgramFinalize();
                 }));
                 break;
 

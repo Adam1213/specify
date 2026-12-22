@@ -5,11 +5,14 @@
        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
        xmlns:fa="http://schemas.fontawesome.io/icons/"
        xmlns:local="clr-namespace:specify_client"
+      xmlns:endscreen="clr-namespace:specify_client.Frontend.EndScreen"
        mc:Ignorable="d"
        Width="800" Height="400"
        MinWidth="800" MinHeight="400"
        d:Height="400" d:Width="800">
-
+    <Page.DataContext>
+        <endscreen:ProgramResultViewModel />
+    </Page.DataContext>
     <Grid>
 
         <Grid.RowDefinitions>
@@ -23,19 +26,77 @@
         <StackPanel Grid.Row="1"
                     VerticalAlignment="Center">
             <TextBlock TextWrapping="Wrap"
-                           Text="Specify is done."
                            FontFamily="{DynamicResource AldoFont}" Foreground="White"
                            HorizontalAlignment = "Center"
-                           VerticalAlignment = "Center" FontSize="48" />
+                           VerticalAlignment = "Center" FontSize="48" >
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Text" Value="Specify is done."/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ProgramDoneCurrentState}" Value="UploadFailed">
+                                <Setter Property="Text" Value="Upload Failed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
         </StackPanel>
-
-        <StackPanel Grid.Row="2"
+        <ContentPresenter Grid.Row="2" Content="{Binding}">
+            <ContentPresenter.Resources>
+                <DataTemplate x:Key="SuccessTextPresenter">
+                    <StackPanel 
                     VerticalAlignment="Center">
-            <TextBlock TextWrapping="Wrap"
+                        <TextBlock TextWrapping="Wrap"
                            Text="Specify has uploaded the result to spec-ify.com, the link should be in your clipboard."
                            FontFamily="Consolas" Foreground="White"
                            HorizontalAlignment = "Center" />
-        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate x:Key="SuccessNoUploadTextPresenter">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock TextWrapping="Wrap"
+                   Text="The result which is specify-specs.json is outputted into the same folder as the program."
+                   FontFamily="Consolas" Foreground="White"
+                   HorizontalAlignment = "Center"
+                   VerticalAlignment = "Center" />
+                        <TextBlock TextWrapping="Wrap"
+                   Text="Please upload it manually to spec-ify.com or send over the file."
+                   FontFamily="Consolas" Foreground="White"
+                   HorizontalAlignment = "Center"
+                   VerticalAlignment = "Center" />
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate x:Key="UploadFailedTextPresenter">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock TextWrapping="Wrap"
+                           Text="The program failed to upload the results. Outputted to specify-specs.json in the same folder as the program"
+                           FontFamily="Consolas" Foreground="White"
+                           HorizontalAlignment = "Center"
+                           VerticalAlignment = "Center" />
+                        <TextBlock TextWrapping="Wrap"
+                           Text="Please upload it manually to spec-ify.com or send over the file."
+                           FontFamily="Consolas" Foreground="White"
+                           HorizontalAlignment = "Center"
+                           VerticalAlignment = "Center" />
+                    </StackPanel>
+                </DataTemplate>
+            </ContentPresenter.Resources>
+            <ContentPresenter.Style>
+                <Style TargetType="{x:Type ContentPresenter}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ProgramDoneCurrentState}" Value="Normal">
+                            <Setter Property="ContentTemplate" Value="{StaticResource SuccessTextPresenter}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ProgramDoneCurrentState}" Value="NoUpload">
+                            <Setter Property="ContentTemplate" Value="{StaticResource SuccessNoUploadTextPresenter}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding ProgramDoneCurrentState}" Value="UploadFailed">
+                            <Setter Property="ContentTemplate" Value="{StaticResource UploadFailedTextPresenter}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentPresenter.Style>
+        </ContentPresenter>
 
         <StackPanel Grid.Row="3"
                     VerticalAlignment="Center">

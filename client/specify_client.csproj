@@ -117,6 +117,7 @@
     <Compile Include="Frontend\CheckboxUserControl.xaml.cs">
       <DependentUpon>CheckboxUserControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Frontend\EndScreen\ProgramResultViewModel.cs" />
     <Compile Include="Frontend\SettingsUserControl.xaml.cs">
       <DependentUpon>SettingsUserControl.xaml</DependentUpon>
     </Compile>
@@ -134,17 +135,11 @@
     <Compile Include="Frontend\EndScreen\ProgramFinalized.xaml.cs">
       <DependentUpon>ProgramFinalized.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Frontend\EndScreen\ProgramFinalizeNoUpload.xaml.cs">
-      <DependentUpon>ProgramFinalizeNoUpload.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Frontend\Run.xaml.cs">
       <DependentUpon>Run.xaml</DependentUpon>
     </Compile>
     <Compile Include="Frontend\StartButtons.xaml.cs">
       <DependentUpon>StartButtons.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Frontend\EndScreen\UploadFail.xaml.cs">
-      <DependentUpon>UploadFail.xaml</DependentUpon>
     </Compile>
     <Page Include="Frontend\CheckboxUserControl.xaml">
       <SubType>Designer</SubType>
@@ -170,10 +165,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Frontend\EndScreen\ProgramFinalizeNoUpload.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Frontend\Run.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -183,10 +174,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Frontend\StartButtons.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Frontend\EndScreen\UploadFail.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

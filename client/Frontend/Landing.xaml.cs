@@ -54,38 +54,6 @@ public partial class Landing : Window
         this.Focus();
     }
 
-    public void ProgramFinalizeNoUpload()
-    {
-        Process.Start("explorer.exe", "/select, \"" + AppDomain.CurrentDomain.BaseDirectory + "specify_specs.json\"");
-
-        if (!Dispatcher.CheckAccess())
-        {
-            Dispatcher.BeginInvoke(new Action(ProgramFinalizeNoUpload));
-            return;
-        }
-
-        Frame.Navigate(new ProgramFinalizeNoUpload());
-
-        this.Activate();
-        this.Topmost = false;
-        this.Focus();
-    }
-
-    public void UploadFailed()
-    {
-        if (!Dispatcher.CheckAccess())
-        {
-            Dispatcher.BeginInvoke(new Action(UploadFailed));
-            return;
-        }
-
-        Frame.Navigate(new UploadFail());
-
-        this.Activate();
-        this.Topmost = false;
-        this.Focus();
-    }
-
     public void ProgramFailed()
     {
         if (!Dispatcher.CheckAccess())
