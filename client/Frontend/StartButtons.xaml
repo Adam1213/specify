@@ -128,22 +128,7 @@
             </Grid>
 
         </Grid>
-
-        <!-- <CheckBox
-                  VerticalAlignment="Top" Content="Unlock"
-                  Checked="UnlockUploadOn" Unchecked="UnlockUploadOff"
-                  Style="{DynamicResource CheckBoxStyle1}"
-                  Grid.Row="3" Grid.Column="3" Foreground="White"
-                  FontFamily="Consolas" FontSize="12" RenderTransformOrigin="0.5,0.5" Margin="6,36,74,0" >
-            <CheckBox.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform ScaleX="0.7" ScaleY="0.7"/>
-                    <SkewTransform/>
-                    <RotateTransform/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </CheckBox.RenderTransform>
-        </CheckBox> -->
+        
         <TextBlock Name="WarningTextBlock"
                    Foreground="Red"
                    Grid.Row="3"

@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Windows.Controls;
 using System.Windows.Navigation;
 
-namespace specify_client;
+namespace specify_client.Frontend.SfyRunning;
 /*
 
 Hey future programmers!
@@ -21,7 +21,7 @@ Progress.cs contains all of the names of the task under item.Name, so I put that
 sent it off to here in Run.xaml.cs in a method called StatusUpdate(string status). We can't willy nilly
 change the TextBlock (x:Name = "StatusText") because the entirety of the program past Progress.cs is
 in another thread, so you have to force feed the UI thread with StatusText.Text = status.
-
+F
 The problem is none of the usual methods have worked.
 
 Using the code from Landing.cs for the Frame stuff doesn't work because you'd need to pass the string
@@ -38,28 +38,7 @@ public partial class Run : Page
 {
     public Run()
     {
-        Randomize();
-        this.DataContext = this;
-
         InitializeComponent();
-
-        //Program.Main();
-    }
-
-    public string gifSource { get; set; }
-
-    public void Randomize()
-    {
-        Random rng = new Random();
-
-        string[] gifImages =
-        {
-            "Images/RunLoops/loop1.gif", "Images/RunLoops/loop2.gif"
-        };
-
-        int gifIndex = rng.Next(2);
-
-        gifSource = gifImages[gifIndex];
     }
 
     private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
@@ -69,5 +48,13 @@ public partial class Run : Page
 
         Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri));
         e.Handled = true;
+    }
+
+    private void Page_Unloaded(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (DataContext is IDisposable disposable)
+        {
+            disposable.Dispose();
+        }
     }
 }

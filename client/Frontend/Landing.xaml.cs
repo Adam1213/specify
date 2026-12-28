@@ -1,4 +1,5 @@
-﻿using System;
+﻿using specify_client.Frontend.SfyRunning;
+using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using System.Windows;
@@ -48,21 +49,6 @@ public partial class Landing : Window
         }
 
         Frame.Navigate(new ProgramFinalized());
-
-        this.Activate();
-        this.Topmost = false;
-        this.Focus();
-    }
-
-    public void ProgramFailed()
-    {
-        if (!Dispatcher.CheckAccess())
-        {
-            Dispatcher.BeginInvoke(new Action(ProgramFailed));
-            return;
-        }
-
-        Frame.Navigate(new ProgramFailed());
 
         this.Activate();
         this.Topmost = false;

@@ -124,9 +124,6 @@
     <Compile Include="Interop.cs" />
     <Compile Include="Monolith.cs" />
     <Compile Include="Program.cs" />
-    <Compile Include="Frontend\EndScreen\ProgramFailed.xaml.cs">
-      <DependentUpon>ProgramFailed.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Progress.cs" />
     <Compile Include="Settings.cs" />
     <Compile Include="Frontend\Landing.xaml.cs">
@@ -135,7 +132,7 @@
     <Compile Include="Frontend\EndScreen\ProgramFinalized.xaml.cs">
       <DependentUpon>ProgramFinalized.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Frontend\Run.xaml.cs">
+    <Compile Include="Frontend\SfyRunning\Run.xaml.cs">
       <DependentUpon>Run.xaml</DependentUpon>
     </Compile>
     <Compile Include="Frontend\StartButtons.xaml.cs">
@@ -157,15 +154,11 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Frontend\EndScreen\ProgramFailed.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Frontend\EndScreen\ProgramFinalized.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Frontend\Run.xaml">
+    <Page Include="Frontend\SfyRunning\Run.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

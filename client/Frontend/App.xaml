@@ -6,6 +6,7 @@
              Startup="Application_Startup">
     <Application.Resources>
         <ResourceDictionary>
+            <SolidColorBrush x:Key="PrimaryBackgroundColor" Color="#232731" />
             <Style TargetType="Button" x:Key="MainButtons">
                 <Setter Property="TextElement.FontFamily" Value="{DynamicResource AldoFont}" />
                 <Setter Property="Cursor" Value="Hand" />

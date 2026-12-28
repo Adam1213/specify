@@ -255,11 +255,6 @@ public class Monolith
             case ProgramDoneState.ProgramFailed:
                 if (!Settings.Headless)
                 {
-                    App.Current.Dispatcher.BeginInvoke(new Action(() =>
-                    {
-                        var main = App.Current.MainWindow as Landing;
-                        main.ProgramFailed();
-                    }));
                 }
                 else
                 {

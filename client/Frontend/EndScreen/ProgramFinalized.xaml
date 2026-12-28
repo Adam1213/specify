@@ -9,7 +9,8 @@
        mc:Ignorable="d"
        Width="800" Height="400"
        MinWidth="800" MinHeight="400"
-       d:Height="400" d:Width="800">
+       d:Height="400" d:Width="800"
+      d:Background="{StaticResource PrimaryBackgroundColor}">
     <Page.DataContext>
         <endscreen:ProgramResultViewModel />
     </Page.DataContext>
@@ -41,9 +42,9 @@
                 </TextBlock.Style>
             </TextBlock>
         </StackPanel>
-        <ContentPresenter Grid.Row="2" Content="{Binding}">
-            <ContentPresenter.Resources>
-                <DataTemplate x:Key="SuccessTextPresenter">
+        <ContentControl Grid.Row="2">
+            <ContentControl.Resources>
+                <ContentControl x:Key="SuccessTextPresenter">
                     <StackPanel 
                     VerticalAlignment="Center">
                         <TextBlock TextWrapping="Wrap"
@@ -51,8 +52,8 @@
                            FontFamily="Consolas" Foreground="White"
                            HorizontalAlignment = "Center" />
                     </StackPanel>
-                </DataTemplate>
-                <DataTemplate x:Key="SuccessNoUploadTextPresenter">
+                </ContentControl>
+                <ContentControl x:Key="SuccessNoUploadTextPresenter">
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock TextWrapping="Wrap"
                    Text="The result which is specify-specs.json is outputted into the same folder as the program."
@@ -65,8 +66,8 @@
                    HorizontalAlignment = "Center"
                    VerticalAlignment = "Center" />
                     </StackPanel>
-                </DataTemplate>
-                <DataTemplate x:Key="UploadFailedTextPresenter">
+                </ContentControl>
+                <ContentControl x:Key="UploadFailedTextPresenter">
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock TextWrapping="Wrap"
                            Text="The program failed to upload the results. Outputted to specify-specs.json in the same folder as the program"
@@ -79,24 +80,22 @@
                            HorizontalAlignment = "Center"
                            VerticalAlignment = "Center" />
                     </StackPanel>
-                </DataTemplate>
-            </ContentPresenter.Resources>
-            <ContentPresenter.Style>
-                <Style TargetType="{x:Type ContentPresenter}">
+                </ContentControl>
+            </ContentControl.Resources>
+            <ContentControl.Style>
+                <Style TargetType="{x:Type ContentControl}">
+                    <Setter Property="Content" Value="{StaticResource SuccessTextPresenter}"/>
                     <Style.Triggers>
-                        <DataTrigger Binding="{Binding ProgramDoneCurrentState}" Value="Normal">
-                            <Setter Property="ContentTemplate" Value="{StaticResource SuccessTextPresenter}"/>
-                        </DataTrigger>
                         <DataTrigger Binding="{Binding ProgramDoneCurrentState}" Value="NoUpload">
-                            <Setter Property="ContentTemplate" Value="{StaticResource SuccessNoUploadTextPresenter}"/>
+                            <Setter Property="Content" Value="{StaticResource SuccessNoUploadTextPresenter}"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding ProgramDoneCurrentState}" Value="UploadFailed">
-                            <Setter Property="ContentTemplate" Value="{StaticResource UploadFailedTextPresenter}" />
+                            <Setter Property="Content" Value="{StaticResource UploadFailedTextPresenter}" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </ContentPresenter.Style>
-        </ContentPresenter>
+            </ContentControl.Style>
+        </ContentControl>
 
         <StackPanel Grid.Row="3"
                     VerticalAlignment="Center">
